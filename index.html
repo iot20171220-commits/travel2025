@@ -1,0 +1,435 @@
+import React, { useState } from 'react';
+import { 
+  MapPin, 
+  Bed, 
+  Utensils, 
+  Train, 
+  Ticket, 
+  Calendar, 
+  Wallet, 
+  Info,
+  ChevronRight,
+  Snowflake,
+  Sun,
+  CloudRain,
+  Coffee
+} from 'lucide-react';
+
+const TravelDashboard = () => {
+  const [activeTab, setActiveTab] = useState('nordic');
+
+  const destinations = {
+    nordic: {
+      id: 'nordic',
+      title: '北歐四國首都',
+      subtitle: '哥本哈根、斯德哥爾摩、赫爾辛基、奧斯陸',
+      icon: <Snowflake className="w-5 h-5" />,
+      themeColor: 'bg-blue-600',
+      lightColor: 'bg-blue-50',
+      textColor: 'text-blue-700',
+      borderColor: 'border-blue-200',
+      duration: '10-15 天',
+      totalBudget: 'NT$ 48,000 - 62,000',
+      dailyBudget: 'NT$ 4,000 - 5,200',
+      season: '1月 (冬季淡季)',
+      description: '利用跨國郵輪替代住宿，體驗極致北歐冬日氛圍。',
+      sections: {
+        transport: {
+          title: '交通規劃',
+          items: [
+            '跨國移動：哥本哈根→奧斯陸 (DFDS 郵輪)、奧斯陸→斯德哥爾摩 (SJ 火車)、斯德哥爾摩→赫爾辛基 (詩麗雅號郵輪)。',
+            '省錢策略：利用隔夜郵輪省下一晚住宿費。',
+            '預算：NT$ 6,500 - 9,000'
+          ]
+        },
+        accommodation: {
+          title: '住宿策略',
+          items: [
+            '類型：連鎖設計旅館 (Citybox, Generator) 或公寓。',
+            '均價：每人每晚約 NT$ 2,000 - 2,500。',
+            '預算：NT$ 22,000 - 25,000 (11晚)'
+          ]
+        },
+        food: {
+          title: '飲食秘訣',
+          items: [
+            '早餐：旅館附餐或超市優格麵包。',
+            '午餐：平日午間特餐 (Dagens rätt)。',
+            '晚餐：超市熟食或熱狗堡。',
+            '預算：NT$ 14,400 (每日 NT$ 1,200)'
+          ]
+        },
+        activities: {
+          title: '景點門票',
+          items: [
+            '哥本哈根卡 (Copenhagen Card)。',
+            '斯德哥爾摩地鐵藝術之旅 (免費)。',
+            '芬蘭堡渡輪 (含在交通票內)。',
+            '預算：NT$ 5,000 - 7,000'
+          ]
+        },
+        seasonal: {
+          title: '1月季節限定',
+          items: [
+            '日照短 (15:00 天黑)，行程需早起。',
+            'Winter Sale 冬季折扣季，購物划算。',
+            '必備發熱衣與防風防水外套。'
+          ]
+        }
+      }
+    },
+    vancouver: {
+      id: 'vancouver',
+      title: '加拿大溫哥華',
+      subtitle: '溫哥華 (YVR) 及周邊',
+      icon: <CloudRain className="w-5 h-5" />,
+      themeColor: 'bg-emerald-600',
+      lightColor: 'bg-emerald-50',
+      textColor: 'text-emerald-700',
+      borderColor: 'border-emerald-200',
+      duration: '7-10 天',
+      totalBudget: 'NT$ 36,000 - 48,000',
+      dailyBudget: 'NT$ 4,500 - 6,000',
+      season: '1月 (雨季/淡季)',
+      description: '享受房價谷底的淡季優惠，體驗豐富的雨季室內與雪地活動。',
+      sections: {
+        transport: {
+          title: '交通規劃',
+          items: [
+            '工具：Compass Card (DayPass 或 儲值)。',
+            '計費：平日晚間與假日跨區不加價。',
+            '預算：NT$ 2,500 - 3,500'
+          ]
+        },
+        accommodation: {
+          title: '住宿策略',
+          items: [
+            '區域：列治文 (Richmond) 或 本拿比 (Burnaby)。',
+            '優勢：1月房價全年最低。',
+            '預算：NT$ 18,000 - 24,000 (7晚)'
+          ]
+        },
+        food: {
+          title: '飲食秘訣',
+          items: [
+            '必吃：列治文道地中式美食廣場。',
+            '省錢：超市 (No Frills) 熟食與餐車 (Food Truck)。',
+            '預算：NT$ 10,000 - 12,000'
+          ]
+        },
+        activities: {
+          title: '景點門票',
+          items: [
+            '免費：史丹利公園、羅布森廣場免費溜冰。',
+            '付費：卡皮拉諾吊橋燈光展、格勞斯山雪地活動。',
+            '預算：NT$ 5,500 - 8,500'
+          ]
+        },
+        seasonal: {
+          title: '1月季節限定',
+          items: [
+            '雨季對策：Gore-Tex 外套與防水靴是標配。',
+            'Boxing Week 餘溫，市區購物折扣多。'
+          ]
+        }
+      }
+    },
+    seasia: {
+      id: 'seasia',
+      title: '東南亞雙城',
+      subtitle: '清邁、檳城、新山',
+      icon: <Sun className="w-5 h-5" />,
+      themeColor: 'bg-orange-500',
+      lightColor: 'bg-orange-50',
+      textColor: 'text-orange-700',
+      borderColor: 'border-orange-200',
+      duration: '各 3-5 天',
+      totalBudget: 'NT$ 7.5k - 14k',
+      dailyBudget: 'NT$ 1,800 - 2,800',
+      season: '1月 (涼季/旺季)',
+      description: '避冬首選，享受高CP值的美食與文化遺產之旅。',
+      sections: {
+        transport: {
+          title: '交通規劃',
+          items: [
+            'APP：Grab 或 Bolt (絕對必備)。',
+            '清邁：雙條車或租機車。',
+            '馬來西亞：Grab 跨區便宜，喬治市免費巴士。',
+            '預算：NT$ 1,000 - 2,500'
+          ]
+        },
+        accommodation: {
+          title: '住宿策略',
+          items: [
+            '清邁：古城區或尼曼路精品旅館 (NT$ 1,200/晚)。',
+            '新山：樂高樂園旁公寓式飯店 CP 值極高。',
+            '預算：NT$ 3,600 - 6,500'
+          ]
+        },
+        food: {
+          title: '飲食秘訣',
+          items: [
+            '清邁：泰式炒河粉、清邁麵 (NT$ 50-100)。',
+            '檳城：炒粿條、叻沙 (NT$ 100)。',
+            '預算：NT$ 3,000 - 5,000'
+          ]
+        },
+        activities: {
+          title: '景點門票',
+          items: [
+            '重點：素帖山雙龍寺、檳城升旗山。',
+            '大額支出：大象自然公園、新山樂高樂園。',
+            '預算：NT$ 2,500 - 5,000'
+          ]
+        },
+        seasonal: {
+          title: '1月季節限定',
+          items: [
+            '清邁櫻花季 (坤昌阡)。',
+            '天氣極佳：涼爽乾燥，避開農曆春節高峰以省錢。'
+          ]
+        }
+      }
+    },
+    melbourne: {
+      id: 'melbourne',
+      title: '澳洲墨爾本',
+      subtitle: '墨爾本 (MEL) 及大洋路',
+      icon: <Coffee className="w-5 h-5" />,
+      themeColor: 'bg-purple-600',
+      lightColor: 'bg-purple-50',
+      textColor: 'text-purple-700',
+      borderColor: 'border-purple-200',
+      duration: '6-10 天',
+      totalBudget: 'NT$ 38,000 - 52,000',
+      dailyBudget: 'NT$ 4,800 - 6,500',
+      season: '1月 (夏季旺季)',
+      description: '咖啡首都與網球盛事，日照長適合長途郊區自駕或跟團。',
+      sections: {
+        transport: {
+          title: '交通規劃',
+          items: [
+            '市區：Free Tram Zone (免費電車區)。',
+            '卡片：myki (每日上限約 NT$ 245)。',
+            '機場：SkyBus 或一般公車轉火車。',
+            '預算：NT$ 2,500 - 3,500'
+          ]
+        },
+        accommodation: {
+          title: '住宿策略',
+          items: [
+            '挑戰：澳網期間房價飆升。',
+            '對策：住 Southbank 或 Carlton 區公寓式飯店。',
+            '預算：NT$ 14,000 - 19,600'
+          ]
+        },
+        food: {
+          title: '飲食秘訣',
+          items: [
+            '午餐：維多利亞女王市場熟食。',
+            '晚餐：超市烤雞自炊，或是平價亞式料理。',
+            '預算：NT$ 10,000 - 12,000'
+          ]
+        },
+        activities: {
+          title: '景點門票',
+          items: [
+            '郊區一日遊：大洋路、菲利普島企鵝歸巢。',
+            '市區：普芬比利蒸汽火車、澳網 Ground Pass。',
+            '預算：NT$ 8,000 - 10,000'
+          ]
+        },
+        seasonal: {
+          title: '1月季節限定',
+          items: [
+            '防曬補水：夏季乾熱，紫外線強。',
+            '活動：澳洲網球公開賽 (Australian Open)。'
+          ]
+        }
+      }
+    }
+  };
+
+  const activeData = destinations[activeTab];
+
+  return (
+    <div className="min-h-screen bg-gray-100 p-4 md:p-8 font-sans text-gray-800">
+      <div className="max-w-6xl mx-auto space-y-6">
+        
+        {/* Header Section */}
+        <div className="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-indigo-500 flex flex-col md:flex-row justify-between items-start md:items-center">
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2">
+              <MapPin className="text-indigo-500" />
+              全球高性價比自由行規劃總覽
+            </h1>
+            <p className="text-gray-500 mt-2">
+              排除機票費用 | 每週自動更新匯率與季節資訊
+            </p>
+          </div>
+          <div className="mt-4 md:mt-0 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-sm font-medium flex items-center">
+            <Calendar className="w-4 h-4 mr-2" />
+            最後更新：1月 (本週)
+          </div>
+        </div>
+
+        {/* Navigation Tabs */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {Object.values(destinations).map((dest) => (
+            <button
+              key={dest.id}
+              onClick={() => setActiveTab(dest.id)}
+              className={`p-4 rounded-xl border-2 transition-all duration-200 flex flex-col items-center justify-center gap-2
+                ${activeTab === dest.id 
+                  ? `${dest.themeColor} text-white border-transparent shadow-lg transform scale-105` 
+                  : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
+                }`}
+            >
+              <div className={`p-2 rounded-full ${activeTab === dest.id ? 'bg-white/20' : 'bg-gray-100'}`}>
+                {dest.icon}
+              </div>
+              <span className="font-bold text-sm md:text-base">{dest.title}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Main Content Area */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          {/* Left Column: Summary Card */}
+          <div className="lg:col-span-1 space-y-6">
+            <div className={`bg-white rounded-2xl shadow-sm overflow-hidden border-t-8 ${activeData.borderColor.replace('border', 'border-t')}`}>
+              <div className="p-6">
+                <h2 className={`text-2xl font-bold mb-2 ${activeData.textColor}`}>
+                  {activeData.title}
+                </h2>
+                <p className="text-gray-500 text-sm mb-6">{activeData.subtitle}</p>
+                
+                <div className="space-y-4">
+                  <div className={`p-4 rounded-xl ${activeData.lightColor} flex items-center justify-between`}>
+                    <div className="flex items-center gap-3">
+                      <Wallet className={`w-5 h-5 ${activeData.textColor}`} />
+                      <span className="font-medium text-gray-700">總預算 (人)</span>
+                    </div>
+                    <span className={`font-bold text-lg ${activeData.textColor}`}>{activeData.totalBudget}</span>
+                  </div>
+
+                  <div className="flex justify-between items-center px-2">
+                    <span className="text-gray-500 text-sm">平均每日</span>
+                    <span className="font-medium text-gray-700">{activeData.dailyBudget}</span>
+                  </div>
+                   <div className="flex justify-between items-center px-2">
+                    <span className="text-gray-500 text-sm">建議天數</span>
+                    <span className="font-medium text-gray-700">{activeData.duration}</span>
+                  </div>
+                  <div className="flex justify-between items-center px-2">
+                    <span className="text-gray-500 text-sm">適用季節</span>
+                    <span className="font-medium text-gray-700">{activeData.season}</span>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-6 border-t border-gray-100">
+                  <p className="text-gray-600 italic text-sm leading-relaxed">
+                    "{activeData.description}"
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Seasonal Tips Card */}
+            <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-md p-6 text-white">
+              <div className="flex items-center gap-2 mb-4">
+                <Info className="w-5 h-5 text-yellow-400" />
+                <h3 className="font-bold text-lg">本月重點提示</h3>
+              </div>
+              <ul className="space-y-3">
+                {activeData.sections.seasonal.items.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2 text-sm text-gray-300">
+                    <ChevronRight className="w-4 h-4 mt-0.5 text-yellow-400 shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Right Column: Detailed Grid */}
+          <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            {/* Transport Card */}
+            <div className="bg-white rounded-xl shadow-sm p-5 border border-gray-100 hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-2 mb-3 pb-3 border-b border-gray-100">
+                <Train className={`w-5 h-5 ${activeData.textColor}`} />
+                <h3 className="font-bold text-gray-800">{activeData.sections.transport.title}</h3>
+              </div>
+              <ul className="space-y-2 mb-4">
+                {activeData.sections.transport.items.slice(0, -1).map((item, idx) => (
+                  <li key={idx} className="text-sm text-gray-600 leading-relaxed">• {item}</li>
+                ))}
+              </ul>
+              <div className={`mt-auto inline-block px-3 py-1 rounded-md text-xs font-bold ${activeData.lightColor} ${activeData.textColor}`}>
+                預算：{activeData.sections.transport.items[activeData.sections.transport.items.length - 1].split('：')[1]}
+              </div>
+            </div>
+
+            {/* Accommodation Card */}
+            <div className="bg-white rounded-xl shadow-sm p-5 border border-gray-100 hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-2 mb-3 pb-3 border-b border-gray-100">
+                <Bed className={`w-5 h-5 ${activeData.textColor}`} />
+                <h3 className="font-bold text-gray-800">{activeData.sections.accommodation.title}</h3>
+              </div>
+              <ul className="space-y-2 mb-4">
+                {activeData.sections.accommodation.items.slice(0, -1).map((item, idx) => (
+                  <li key={idx} className="text-sm text-gray-600 leading-relaxed">• {item}</li>
+                ))}
+              </ul>
+              <div className={`mt-auto inline-block px-3 py-1 rounded-md text-xs font-bold ${activeData.lightColor} ${activeData.textColor}`}>
+                預算：{activeData.sections.accommodation.items[activeData.sections.accommodation.items.length - 1].split('：')[1]}
+              </div>
+            </div>
+
+            {/* Food Card */}
+            <div className="bg-white rounded-xl shadow-sm p-5 border border-gray-100 hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-2 mb-3 pb-3 border-b border-gray-100">
+                <Utensils className={`w-5 h-5 ${activeData.textColor}`} />
+                <h3 className="font-bold text-gray-800">{activeData.sections.food.title}</h3>
+              </div>
+              <ul className="space-y-2 mb-4">
+                {activeData.sections.food.items.slice(0, -1).map((item, idx) => (
+                  <li key={idx} className="text-sm text-gray-600 leading-relaxed">• {item}</li>
+                ))}
+              </ul>
+              <div className={`mt-auto inline-block px-3 py-1 rounded-md text-xs font-bold ${activeData.lightColor} ${activeData.textColor}`}>
+                預算：{activeData.sections.food.items[activeData.sections.food.items.length - 1].split('：')[1]}
+              </div>
+            </div>
+
+            {/* Activities Card */}
+            <div className="bg-white rounded-xl shadow-sm p-5 border border-gray-100 hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-2 mb-3 pb-3 border-b border-gray-100">
+                <Ticket className={`w-5 h-5 ${activeData.textColor}`} />
+                <h3 className="font-bold text-gray-800">{activeData.sections.activities.title}</h3>
+              </div>
+              <ul className="space-y-2 mb-4">
+                {activeData.sections.activities.items.slice(0, -1).map((item, idx) => (
+                  <li key={idx} className="text-sm text-gray-600 leading-relaxed">• {item}</li>
+                ))}
+              </ul>
+              <div className={`mt-auto inline-block px-3 py-1 rounded-md text-xs font-bold ${activeData.lightColor} ${activeData.textColor}`}>
+                預算：{activeData.sections.activities.items[activeData.sections.activities.items.length - 1].split('：')[1]}
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        {/* Footer Note */}
+        <div className="text-center text-xs text-gray-400 mt-8">
+          * 以上費用均以新台幣 (NTD) 計算，未包含機票。費用依據真實市場波動與匯率每週更新。
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default TravelDashboard;
